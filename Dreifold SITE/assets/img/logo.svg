@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Dreifold">
+  <defs>
+    <linearGradient id="drei-logo" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7B5CFF"/>
+      <stop offset="1" stop-color="#8094CC"/>
+    </linearGradient>
+  </defs>
+  <path d="M32 6.5 57.5 52.5H6.5L32 6.5Z" stroke="url(#drei-logo)" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M32 41.5 20.5 21.5h23L32 41.5Z" stroke="url(#drei-logo)" stroke-width="2.2" stroke-linejoin="round"/>
+  <circle cx="32" cy="28.2" r="3.1" fill="url(#drei-logo)"/>
+</svg>

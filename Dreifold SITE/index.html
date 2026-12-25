@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" class="lock">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Dreifold — Three new mini-games every day</title>
+    <meta name="description" content="Dreifold is a free daily mini-game app for iPhone and Android. Play three short games every day, earn XP and ranks, and grow your Drei Collection. Everything stays on your phone.">
+    <meta name="theme-color" content="#181935">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Dreifold — Three new mini-games every day">
+    <meta property="og:description" content="A free daily mini-game app for iPhone and Android. Three short games, XP, ranks, and the Drei Collection. No accounts, and your progress stays on your phone.">
+    <meta property="og:image" content="screens/01-games.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Dreifold — Three new mini-games every day">
+    <meta name="twitter:description" content="A free daily mini-game app for iPhone and Android. Three short games, XP, ranks, and the Drei Collection.">
+    <meta name="twitter:image" content="screens/01-games.png">
+    <link rel="icon" href="assets/img/favicon.png" type="image/png">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="config.js"></script>
+  </head>
+  <body class="home">
+    <a class="skip" href="#support">Skip to support</a>
+    <div class="bg-clip" aria-hidden="true">
+      <div class="drei-shape">
+        <img src="assets/img/logo.webp" width="512" height="512" alt="">
+      </div>
+    </div>
+
+    <div class="page">
+      <header class="topbar">
+        <a class="brand" href="index.html">
+          <img src="assets/img/logo.webp" width="36" height="36" alt="">
+          <span>Dreifold</span>
+        </a>
+        <nav class="legal-nav" aria-label="Legal">
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+        </nav>
+      </header>
+
+      <p class="tagline">Three new mini-games every day.</p>
+
+      <main class="stage" id="main">
+        <h1 class="vh">Dreifold</h1>
+        <div class="device-wrap">
+          <div class="device-glow" aria-hidden="true"></div>
+          <div class="device" aria-hidden="false">
+            <div class="device-screen" id="screens"></div>
+            <span class="punch" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div class="dots" id="dots" role="tablist" aria-label="App screens"></div>
+      </main>
+
+      <footer class="support" id="support">
+        <div class="support-bar glass">
+          <h2 class="support-title">Help &amp; Support</h2>
+          <button class="contact-open gold" type="button" id="contact-open">Contact support</button>
+          <div class="support-panel" id="support-panel">
+            <form class="support-form" id="support-form" novalidate>
+              <div class="field">
+                <label for="topic">What can we help with?</label>
+                <select id="topic" name="topic" required>
+                  <option value="" disabled selected>Choose a topic</option>
+                  <option>Report a bug or crash</option>
+                  <option>Something is confusing</option>
+                  <option>Feature idea</option>
+                  <option>Tips or payments</option>
+                  <option>Privacy question</option>
+                  <option>Other</option>
+                </select>
+                <span class="error" id="topic-error"></span>
+              </div>
+              <div class="field">
+                <label for="email">Email to reply to</label>
+                <input id="email" name="email" type="email" autocomplete="email" required placeholder="Email to reply to">
+                <span class="error" id="email-error"></span>
+              </div>
+              <div class="field">
+                <label for="message">Tell us more</label>
+                <textarea id="message" name="message" rows="2" minlength="10" maxlength="2000" required placeholder="Tell us more"></textarea>
+                <span class="error" id="message-error"></span>
+              </div>
+              <div class="hp" hidden aria-hidden="true">
+                <input id="botcheck" name="botcheck" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+              </div>
+              <button class="gold" id="send" type="submit">Send</button>
+            </form>
+            <div class="thanks" id="thanks" hidden>
+              <svg class="check" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="11" fill="none" stroke="#F4DC8D" stroke-width="1.6"/>
+                <path d="M7 12.2 10.4 15.6 17.2 8.6" fill="none" stroke="#F4DC8D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <p>Thank you for reaching out!</p>
+              <button class="send-another" type="button" id="send-another">Send another</button>
+            </div>
+            <p class="status" id="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
+      <div class="sheet-panel glass">
+        <button class="sheet-close" type="button" id="sheet-close" aria-label="Close">×</button>
+        <h2 class="support-title" id="sheet-title">Help &amp; Support</h2>
+        <div id="sheet-slot"></div>
+      </div>
+    </dialog>
+
+    <script src="assets/js/main.js"></script>
+  </body>
+</html>
