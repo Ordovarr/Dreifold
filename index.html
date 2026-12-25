@@ -40,63 +40,73 @@
 
       <p class="tagline">Three new mini-games every day.</p>
 
-      <main class="stage" id="main">
-        <h1 class="vh">Dreifold</h1>
-        <div class="device-wrap">
-          <div class="device-glow" aria-hidden="true"></div>
-          <div class="device" aria-hidden="false">
-            <div class="device-screen" id="screens"></div>
-            <span class="punch" aria-hidden="true"></span>
-          </div>
-        </div>
-        <div class="dots" id="dots" role="tablist" aria-label="App screens"></div>
-      </main>
-
-      <footer class="support" id="support">
-        <div class="support-bar glass">
-          <h2 class="support-title">Help &amp; Support</h2>
-          <button class="contact-open gold" type="button" id="contact-open">Contact support</button>
-          <div class="support-panel" id="support-panel">
-            <form class="support-form" id="support-form" novalidate>
-              <div class="field">
-                <label for="topic">What can we help with?</label>
-                <select id="topic" name="topic" required>
-                  <option value="" disabled selected>Choose a topic</option>
-                  <option>Report a bug or crash</option>
-                  <option>Something is confusing</option>
-                  <option>Feature idea</option>
-                  <option>Tips or payments</option>
-                  <option>Privacy question</option>
-                  <option>Other</option>
-                </select>
-                <span class="error" id="topic-error"></span>
-              </div>
-              <div class="field">
-                <label for="email">Email to reply to</label>
-                <input id="email" name="email" type="email" autocomplete="email" required placeholder="Email to reply to">
-                <span class="error" id="email-error"></span>
-              </div>
-              <div class="field">
-                <label for="message">Tell us more</label>
-                <textarea id="message" name="message" rows="2" minlength="10" maxlength="2000" required placeholder="Tell us more"></textarea>
-                <span class="error" id="message-error"></span>
-              </div>
-              <div class="hp" hidden aria-hidden="true">
-                <input id="botcheck" name="botcheck" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
-              </div>
-              <button class="gold" id="send" type="submit">Send</button>
-            </form>
-            <div class="thanks" id="thanks" hidden>
-              <svg class="check" viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="12" cy="12" r="11" fill="none" stroke="#F4DC8D" stroke-width="1.6"/>
-                <path d="M7 12.2 10.4 15.6 17.2 8.6" fill="none" stroke="#F4DC8D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-              <p>Thank you for reaching out!</p>
-              <button class="send-another" type="button" id="send-another">Send another</button>
+      <div class="home-body">
+        <main class="stage" id="main">
+          <h1 class="vh">Dreifold</h1>
+          <div class="device-wrap">
+            <div class="device-glow" aria-hidden="true"></div>
+            <div class="device" aria-hidden="false">
+              <div class="device-screen" id="screens"></div>
+              <span class="punch" aria-hidden="true"></span>
             </div>
-            <p class="status" id="status" aria-live="polite"></p>
           </div>
-        </div>
+          <div class="dots" id="dots" role="tablist" aria-label="App screens"></div>
+        </main>
+
+        <aside class="support" id="support">
+          <div class="support-bar glass">
+            <h2 class="support-title">Help &amp; Support</h2>
+            <button class="contact-open gold" type="button" id="contact-open">Contact support</button>
+            <div class="support-panel" id="support-panel">
+              <form class="support-form" id="support-form" novalidate>
+                <div class="field">
+                  <label for="topic">What can we help with?</label>
+                  <select id="topic" name="topic" required>
+                    <option value="" disabled selected>Choose a topic</option>
+                    <option>Report a bug or crash</option>
+                    <option>Something is confusing</option>
+                    <option>Feature idea</option>
+                    <option>Tips or payments</option>
+                    <option>Privacy question</option>
+                    <option>Other</option>
+                  </select>
+                  <span class="error" id="topic-error"></span>
+                </div>
+                <div class="field">
+                  <label for="email">Email to reply to</label>
+                  <input id="email" name="email" type="email" autocomplete="email" required placeholder="Email to reply to">
+                  <span class="error" id="email-error"></span>
+                </div>
+                <div class="field">
+                  <label for="message">Tell us more</label>
+                  <textarea id="message" name="message" rows="4" minlength="10" maxlength="2000" required placeholder="Tell us more"></textarea>
+                  <span class="error" id="message-error"></span>
+                </div>
+                <div class="hp" hidden aria-hidden="true">
+                  <input id="botcheck" name="botcheck" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+                </div>
+                <button class="gold" id="send" type="submit">Send</button>
+              </form>
+              <div class="thanks" id="thanks" hidden>
+                <svg class="check" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="11" fill="none" stroke="#F4DC8D" stroke-width="1.6"/>
+                  <path d="M7 12.2 10.4 15.6 17.2 8.6" fill="none" stroke="#F4DC8D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <p>Thank you for reaching out!</p>
+                <button class="send-another" type="button" id="send-another">Send another</button>
+              </div>
+              <p class="status" id="status" aria-live="polite"></p>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <footer class="site-footer">
+        <p>© 2026 Dreifold. All rights reserved.</p>
+        <nav aria-label="Legal">
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+        </nav>
       </footer>
     </div>
 

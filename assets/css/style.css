@@ -226,9 +226,20 @@ a {
   font-size: clamp(0.82rem, 2.2vw, 1rem);
 }
 
-.stage {
+.home-body {
   flex: 1 1 auto;
   min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(260px, 320px) minmax(0, 1fr) minmax(260px, 320px);
+  align-items: center;
+  gap: 16px;
+  overflow: hidden;
+}
+
+.stage {
+  grid-column: 2;
+  min-height: 0;
+  height: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -387,8 +398,11 @@ a {
 }
 
 .support {
-  flex: 0 0 auto;
-  margin-top: 6px;
+  grid-column: 3;
+  justify-self: end;
+  align-self: center;
+  width: 100%;
+  max-width: 320px;
 }
 
 .glass {
@@ -401,10 +415,11 @@ a {
 
 .support-bar {
   display: flex;
-  align-items: center;
-  gap: 14px;
-  min-height: 90px;
-  padding: 15px 18px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  width: 100%;
+  padding: 18px;
 }
 
 .support-title {
@@ -412,7 +427,6 @@ a {
   font-family: var(--font-display);
   font-size: 1.15rem;
   font-weight: 700;
-  white-space: nowrap;
 }
 
 .contact-open,
@@ -441,11 +455,15 @@ a {
 }
 
 .gold {
-  min-height: 60px;
+  min-height: 48px;
   border-radius: 14px;
   padding: 12px 20px;
   font-family: var(--font-display);
   white-space: nowrap;
+}
+
+.support-bar .gold {
+  width: 100%;
 }
 
 .gold:disabled {
@@ -460,9 +478,8 @@ a {
 
 .support-form {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1.25fr) auto;
-  gap: 8px;
-  align-items: end;
+  grid-template-columns: 1fr;
+  gap: 10px;
 }
 
 .field {
@@ -474,11 +491,8 @@ a {
 }
 
 .field label {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
+  color: var(--text);
+  font-size: 0.82rem;
 }
 
 .field input,
@@ -497,12 +511,12 @@ a {
 
 .field input,
 .field select {
-  min-height: 60px;
+  min-height: 44px;
 }
 
 .field textarea {
   resize: none;
-  min-height: 60px;
+  min-height: 96px;
 }
 
 .field input::placeholder,
@@ -534,6 +548,7 @@ a {
 
 .thanks {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 10px;
   color: var(--text);
@@ -632,6 +647,36 @@ a {
   min-height: 44px;
 }
 
+.site-footer {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+  padding-top: 8px;
+  color: var(--text);
+  font-size: 0.75rem;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.site-footer nav {
+  display: flex;
+  gap: 12px;
+}
+
+.site-footer a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
+}
+
 .legal,
 .missing {
   min-height: 100dvh;
@@ -642,7 +687,15 @@ a {
 .missing .page {
   width: min(720px, calc(100% - 32px));
   margin: 0 auto;
-  padding: 24px 0 40px;
+  padding: 24px 0 24px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.legal .legal-card,
+.missing .missing-card {
+  flex: 1 1 auto;
 }
 
 .legal-card,
@@ -683,6 +736,23 @@ a {
 }
 
 @media (max-width: 899px), (max-height: 639px) {
+  .home-body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .stage {
+    flex: 1 1 auto;
+    width: 100%;
+  }
+
+  .support {
+    width: 100%;
+    max-width: none;
+    align-self: stretch;
+  }
+
   .support-bar {
     padding: 0;
     background: none;
@@ -699,6 +769,12 @@ a {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+  }
+
+  .site-footer {
+    margin-top: 6px;
+    padding-top: 4px;
+    font-size: 0.7rem;
   }
 }
 
@@ -731,6 +807,12 @@ a {
 
   .contact-open {
     min-height: 56px;
+  }
+
+  .site-footer {
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
   }
 }
 
