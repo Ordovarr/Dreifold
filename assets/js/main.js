@@ -26,11 +26,69 @@
   var statusEl = document.getElementById("status");
   var sendBtn = document.getElementById("send");
   var sendAnother = document.getElementById("send-another");
+  var panel = document.getElementById("support-panel");
+  var sheet = document.getElementById("sheet");
+  var sheetSlot = document.getElementById("sheet-slot");
+  var contactOpen = document.getElementById("contact-open");
+  var sheetClose = document.getElementById("sheet-close");
+  var bar = document.querySelector(".support-bar");
   var index = 0;
   var timer = 0;
   var resumeTimer = 0;
   var paused = false;
   var sending = false;
+  var lastFocus = null;
+
+  function compactQuery() {
+    return window.matchMedia("(max-width: 899px), (max-height: 639px)");
+  }
+
+  function isCompact() {
+    return compactQuery().matches;
+  }
+
+  function placePanel() {
+    if (!panel || !sheet || !sheetSlot || !bar) {
+      return;
+    }
+    if (isCompact()) {
+      if (panel.parentNode !== sheetSlot) {
+        sheetSlot.appendChild(panel);
+      }
+      bar.classList.add("is-compact");
+    } else {
+      if (sheet.open) {
+        sheet.close();
+      }
+      if (panel.parentNode !== bar) {
+        bar.appendChild(panel);
+      }
+      bar.classList.remove("is-compact");
+    }
+  }
+
+  function openSheet() {
+    lastFocus = document.activeElement;
+    placePanel();
+    if (typeof sheet.showModal === "function") {
+      sheet.showModal();
+    } else {
+      sheet.setAttribute("open", "");
+    }
+    var first = form.querySelector("select, input, textarea, button");
+    if (first) {
+      first.focus();
+    }
+  }
+
+  function closeSheet() {
+    if (sheet.open) {
+      sheet.close();
+    }
+    if (lastFocus && typeof lastFocus.focus === "function") {
+      lastFocus.focus();
+    }
+  }
 
   function buildScreens() {
     SCREENS.forEach(function (screen, i) {
@@ -269,6 +327,20 @@
 
   sendAnother.addEventListener("click", resetForm);
 
+  if (contactOpen) {
+    contactOpen.addEventListener("click", openSheet);
+  }
+  if (sheetClose) {
+    sheetClose.addEventListener("click", closeSheet);
+  }
+  if (sheet) {
+    sheet.addEventListener("click", function (event) {
+      if (event.target === sheet) {
+        closeSheet();
+      }
+    });
+  }
+
   document.addEventListener("visibilitychange", function () {
     if (document.hidden) {
       stopCycle();
@@ -277,14 +349,10 @@
     }
   });
 
-  buildScreens();
-  startCycle();
+  window.addEventListener("resize", placePanel);
+  compactQuery().addEventListener("change", placePanel);
 
-  if (window.SITE_CONFIG && window.SITE_CONFIG.SHOW_TIP_LINK_ON_HOME) {
-    var tipLink = document.createElement("a");
-    tipLink.href = "support-the-dev.html";
-    tipLink.className = "tip-link";
-    tipLink.textContent = "Optional: support the developer";
-    document.getElementById("support-panel").appendChild(tipLink);
-  }
+  buildScreens();
+  placePanel();
+  startCycle();
 })();
